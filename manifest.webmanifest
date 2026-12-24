@@ -2,21 +2,42 @@
   "id": "./",
   "name": "Parler en public",
   "short_name": "Parler",
-  "description": "Huit leçons, un atelier de discours et une scène pour s'entraîner à voix haute.",
+  "description": "Séance du jour, douze leçons, exercices enregistrés, discours minutés et prompteur.",
   "lang": "fr",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#b5122b",
   "theme_color": "#7d0a1d",
-  "categories": ["education"],
+  "categories": [
+    "education"
+  ],
   "icons": [
-    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
-    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ],
   "shortcuts": [
-    { "name": "Improviser", "url": "./#scene" },
-    { "name": "Mon discours", "url": "./#atelier" }
+    {
+      "name": "S'exercer",
+      "url": "./#entrainement"
+    },
+    {
+      "name": "Mes discours",
+      "url": "./#discours"
+    }
   ]
 }

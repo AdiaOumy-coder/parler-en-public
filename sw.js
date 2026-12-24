@@ -1,19 +1,19 @@
-// Changez VERSION à chaque mise en ligne : les anciens fichiers sont alors remplacés.
+// Changez VERSION à chaque mise en ligne : l'application propose alors la mise à jour.
 const PREFIX = 'parler-en-public-';
-const VERSION = PREFIX + '1';
+const VERSION = PREFIX + '2';
 const FILES = [
-  './', 'manifest.webmanifest',
+  './', 'app.css', 'manifest.webmanifest',
+  'js/app.js', 'js/outils.js', 'js/data.js', 'js/donnees.js', 'js/micro.js', 'js/scene.js', 'js/scene-live.js',
+  'js/vues/accueil.js', 'js/vues/lecons.js', 'js/vues/entrainement.js', 'js/vues/discours.js', 'js/vues/progres.js', 'js/vues/reglages.js',
   'fonts/figtree.woff2', 'fonts/alfa-slab-one.woff2',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/apple-touch-icon.png',
 ];
 
 self.addEventListener('install', e => {
-  e.waitUntil((async () => {
-    const cache = await caches.open(VERSION);
-    await cache.addAll(FILES.map(f => new Request(f, { cache: 'reload' })));
-    await self.skipWaiting();
-  })());
+  e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))));
 });
+
+self.addEventListener('message', e => { if (e.data === 'activer') self.skipWaiting(); });
 
 self.addEventListener('activate', e => {
   e.waitUntil((async () => {
@@ -22,22 +22,12 @@ self.addEventListener('activate', e => {
   })());
 });
 
-// La page : réseau d'abord (3 s au plus), sinon la copie gardée.
-async function page(request) {
-  const cache = await caches.open(VERSION);
-  const saved = await cache.match('./');
-  try {
-    const r = await fetch(request, saved ? { signal: AbortSignal.timeout(3000) } : {});
-    return r.ok || !saved ? r : saved;
-  } catch (err) {
-    if (saved) return saved;
-    throw err;
-  }
-}
-
+// Tout vient de la même version gardée : jamais de mélange entre ancien et nouveau code.
 self.addEventListener('fetch', e => {
   const { request } = e;
   if (request.method !== 'GET' || new URL(request.url).origin !== location.origin) return;
-  if (request.mode === 'navigate') e.respondWith(page(request));
-  else e.respondWith(caches.open(VERSION).then(c => c.match(request)).then(r => r || fetch(request)));
+  e.respondWith((async () => {
+    const cache = await caches.open(VERSION);
+    return (await cache.match(request.mode === 'navigate' ? './' : request)) || fetch(request);
+  })());
 });
