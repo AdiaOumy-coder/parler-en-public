@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Parler en public</title>
+<meta name="claude:search" content="Site d'apprentissage en français pour apprendre à parler en public. On y suit huit leçons avec exercice et question, on construit le plan minuté d'un discours, on s'entraîne à l'improvisation avec un chronomètre, on règle son débit et on apprivoise le trac. Décor de théâtre rouge, rose et jaune avec un orateur sur scène. Cours de prise de parole, éloquence, coaching oral.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Huit leçons, un atelier de discours et une scène pour s’entraîner à voix haute.">
+<meta name="theme-color" content="#7d0a1d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Parler">
+<style>
+@font-face{font-family:Figtree;src:url(fonts/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
+@font-face{font-family:"Alfa Slab One";src:url(fonts/alfa-slab-one.woff2) format("woff2");font-display:swap}
+audio{display:block;width:100%;margin:8px 0 14px}#log li{flex-wrap:wrap}#log audio{flex-basis:100%}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1d070d);--ink:light-dark(#2b0711,#ffebe6);--soft:light-dark(#6d4049,#d9aeb2);--pink:light-dark(#ffdcd5,#3a111b);--card:light-dark(#fff,#1d070d);--line:light-dark(#d9a49f,#74323f);--red:light-dark(#b5122b,#930e23);--deep:light-dark(#7d0a1d,#5c0715);--hot:light-dark(#b5122b,#ff8f8f);--sun:#ffd21f;--night:#2b0711}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}q{quotes:"«\a0" "\a0»"}
+html{scroll-padding-top:20px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font:400 clamp(32px,4.6vw,52px)/1.05 "Alfa Slab One",Rockwell,serif;margin:0 0 16px;text-wrap:balance}
+h2{font-size:clamp(30px,3.8vw,42px)}
+h3{font-size:21px;line-height:1.25;margin:0 0 8px}
+p{margin:0 0 14px;max-width:66ch}
+.band{padding:clamp(44px,6vw,84px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
+.pink{background:var(--pink)}.red{background:var(--red);color:#fff}
+.lead{font-size:18px;margin-bottom:28px}
+.two{display:grid;gap:32px clamp(28px,4vw,60px)}
+button,.btn{font:800 16px/1.2 Figtree,system-ui,sans-serif;min-height:46px;padding:12px 20px;border:2px solid var(--ink);border-radius:6px;background:transparent;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.main{background:var(--sun);border-color:var(--sun);color:var(--night)}
+.pink .main,.plain .main{background:var(--red);border-color:var(--red);color:#fff}
+.red button:not(.main),.hero .btn:not(.main){border-color:#fff;color:#fff}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px;box-shadow:0 0 0 3px var(--night)}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+label{display:block;font-weight:600;margin-bottom:16px}
+input:not([type=checkbox]):not([type=range]),textarea,select{display:block;width:100%;margin-top:6px;font:400 16px/1.45 Figtree,system-ui,sans-serif;padding:11px 12px;border:1.5px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
+textarea{resize:vertical}input[type=range]{display:block;width:100%;height:44px;accent-color:var(--red)}
+input[type=checkbox]{width:24px;height:24px;flex:none;margin:0;accent-color:var(--red)}
+.tick{display:flex;gap:12px;align-items:center;min-height:46px;margin:0;font-weight:400;cursor:pointer}
+.small{font-size:15px;color:var(--soft)}
+/* entrée */
+.hero{background:var(--red);color:#fff;overflow:hidden}
+.hero header{display:flex;flex-wrap:wrap;gap:6px 26px;align-items:center;justify-content:space-between;padding:14px max(5vw,16px);background:var(--deep)}
+.hero header b{font:400 20px "Alfa Slab One",Rockwell,serif}
+nav{display:flex;overflow-x:auto;gap:22px}nav a{flex:none;color:#fff;font-weight:600;padding:10px 0;text-underline-offset:5px;text-decoration-thickness:2px}
+.stage{display:grid}.say{padding:clamp(32px,5vw,72px) max(5vw,16px) 24px}
+.say p{font-size:19px;max-width:46ch;margin-bottom:24px}
+.stage svg{display:block;width:100%;height:auto;max-height:560px}
+@media(min-width:900px){.stage{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:end}.say{align-self:center;padding-right:0;padding-left:max(5vw,calc((100vw - 1240px)/2))}.stage svg{height:600px;max-height:none}.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+/* parcours */
+.course{display:grid;gap:24px}
+#tabs{display:flex;overflow-x:auto;gap:8px;padding:4px}
+#tabs button{flex:none;border-color:var(--line);font-weight:600;gap:10px}
+#tabs [aria-current=true]{background:var(--red);border-color:var(--red);color:#fff}
+#tabs i{font-style:normal;font-weight:800;font-size:14px}
+.bar{height:12px;border-radius:6px;background:var(--pink);overflow:hidden;margin:8px 0 26px;max-width:520px}.bar div{height:100%;background:var(--red);width:0}
+#lesson li{margin-bottom:10px;max-width:66ch}#lesson ul{padding-left:20px;margin:0 0 22px}
+.swap{display:grid;gap:2px;margin:0 0 24px}.swap div{padding:16px 18px;background:var(--pink)}.swap div+div{background:var(--red);color:#fff}
+.swap b{display:block;font-size:15px}.swap q{font-size:18px}
+.do{background:var(--sun);color:var(--night);padding:18px;margin-bottom:24px}.do p{margin:0}
+.opts{display:grid;gap:8px;margin:12px 0}.opts button{justify-content:flex-start;text-align:left;font-weight:600;border-color:var(--line)}
+.opts .ok{background:var(--red);color:#fff;border-color:var(--red)}.opts .no{text-decoration:line-through}
+@media(min-width:900px){.course{grid-template-columns:300px minmax(0,1fr);gap:56px}#tabs{display:grid;align-content:start}#tabs button{justify-content:space-between;text-align:left}}
+/* plan */
+#plan{background:var(--card);padding:clamp(18px,3vw,32px)}
+.step{display:grid;grid-template-columns:76px minmax(0,1fr);gap:14px;padding:14px 0;border-top:1.5px solid var(--line)}
+.step strong{font:400 21px "Alfa Slab One",Rockwell,serif;color:var(--hot)}.step p{margin:2px 0 0;overflow-wrap:anywhere}
+.mix{display:flex;height:22px;margin:14px 0 18px;gap:2px}.mix div{background:var(--red)}.mix div:first-child,.mix div:last-child{background:var(--sun)}
+/* scène */
+#clock{font:400 clamp(84px,17vw,190px)/1 "Alfa Slab One",Rockwell,serif;font-variant-numeric:tabular-nums}
+#topic{font:400 clamp(26px,3.6vw,38px)/1.15 "Alfa Slab One",Rockwell,serif;min-height:2.3em;margin-bottom:18px;text-wrap:balance}
+.lamps{display:flex;gap:14px;margin:18px 0}.lamps div{flex:1;padding:12px;border-radius:6px;background:var(--deep);color:#fff;font-weight:600;font-size:15px;text-align:center}.lamps .on{background:var(--sun);color:var(--night)}
+#review{background:var(--deep);padding:20px;margin-top:24px}
+#log{list-style:none;padding:0;margin:20px 0 0}#log li{display:flex;gap:12px;align-items:center;border-top:1px solid #ffffff55;padding:8px 0}#log span{flex:1;overflow-wrap:anywhere}
+#log button{min-height:44px;padding:8px 12px;font-size:14px}
+.red select{color:var(--ink)}
+/* débit */
+#read{height:230px;overflow-y:auto;background:var(--pink);padding:18px;font-size:22px;line-height:1.6;position:relative}#read .now{background:var(--sun);color:var(--night)}#read .past{color:var(--soft)}
+.fig{font:400 34px/1.1 "Alfa Slab One",Rockwell,serif;color:var(--hot);display:block}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:8px 0 18px}
+/* trac */
+.air{display:grid;place-items:center;height:320px;background:var(--red);overflow:hidden}
+#lung{width:250px;height:250px;border-radius:50%;background:var(--sun);color:var(--night);display:grid;place-items:center;text-align:center;font:400 23px/1.2 "Alfa Slab One",Rockwell,serif;transform:scale(.62);transition:transform 1s linear}
+dl{margin:0}dt{font-weight:800;font-size:19px}dd{margin:4px 0 20px;max-width:62ch}
+.cols{display:grid;gap:8px 48px;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
+footer{background:var(--deep);color:#fff}footer p{margin:0 0 8px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#lung{transition:none;transform:scale(.9)!important}}
+</style></head><body>
+
+<div class="hero">
+<header><b>Parler en public</b><nav aria-label="Sections"><a href="#parcours">Leçons</a><a href="#atelier">Mon discours</a><a href="#scene">Improviser</a><a href="#debit">Débit</a><a href="#trac">Trac</a><a href="#jour-j">Jour J</a><a href="#installer" id="nav-in">Installer</a></nav></header>
+<div class="stage"><div class="say"><h1>Apprenez à parler en public</h1>
+<p>Huit leçons courtes, un atelier pour bâtir votre discours et une scène pour vous entraîner, seul, à voix haute.</p>
+<div class="row"><a class="btn main" href="#parcours">Commencer la première leçon</a><a class="btn" href="#scene">Improviser une minute</a></div></div>
+<svg viewBox="0 0 720 600" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Une oratrice en costume jaune parle au micro sur une scène de théâtre, devant un public vu de dos">
+<defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff0c4" stop-opacity=".95"/><stop offset="1" stop-color="#ffb9a6" stop-opacity=".55"/></linearGradient>
+<linearGradient id="g2" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#c91a35"/><stop offset=".55" stop-color="#a30e25"/><stop offset="1" stop-color="#7d0a1d"/></linearGradient>
+<linearGradient id="g3" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#6b0819"/><stop offset="1" stop-color="#9c0f26"/></linearGradient>
+<pattern id="f" width="60" height="600" patternUnits="userSpaceOnUse"><rect width="60" height="600" fill="url(#g2)"/></pattern>
+<clipPath id="jk"><path d="M318 262Q360 240 402 262L414 402Q360 414 306 402Z"/></clipPath></defs>
+<rect width="720" height="600" fill="url(#g3)"/>
+<path d="M330 0H390L540 480H180Z" fill="url(#g1)"/>
+<path d="M0 455H720V600H0Z" fill="#e88a70"/><path d="M0 455H720V466H0Z" fill="#ffc2a8"/>
+<ellipse cx="360" cy="500" rx="196" ry="36" fill="#ffe9b8"/>
+<path d="M0 0H190Q176 210 96 300Q132 400 124 490H0Z" fill="url(#f)"/><path d="M720 0H530Q544 210 624 300Q588 400 596 490H720Z" fill="url(#f)"/>
+<path d="M66 292Q100 316 134 268L142 284Q104 336 62 310Z" fill="#ffd21f"/><path d="M654 292Q620 316 586 268L578 284Q616 336 658 310Z" fill="#ffd21f"/>
+<path d="M0 0H720V52Q660 104 600 52Q540 104 480 52Q420 104 360 52Q300 104 240 52Q180 104 120 52Q60 104 0 52Z" fill="#b5122b"/>
+<path d="M0 52Q60 104 120 52Q180 104 240 52Q300 104 360 52Q420 104 480 52Q540 104 600 52Q660 104 720 52" fill="none" stroke="#ffd21f" stroke-width="7"/>
+<path d="M372 500L520 516L500 524L352 508Z" fill="#c9735c"/>
+<path d="M330 392L326 494H354L361 412L368 494H396L390 392Z" fill="#e0a800"/><path d="M361 412L368 494H396L390 392Z" fill="#c98f00"/>
+<path d="M322 492H355V506H308Q310 496 322 492ZM398 492H366V506H412Q410 496 398 492Z" fill="#2b0711"/>
+<path d="M326 282Q276 296 254 246" fill="none" stroke="#ffd21f" stroke-width="31" stroke-linecap="round"/><path d="M394 282Q450 300 474 226" fill="none" stroke="#e8b400" stroke-width="31" stroke-linecap="round"/>
+<path d="M250 234L242 208" stroke="#8a4a32" stroke-width="19" stroke-linecap="round"/><path d="M477 214L486 188" stroke="#8a4a32" stroke-width="19" stroke-linecap="round"/>
+<path d="M318 262Q360 240 402 262L414 402Q360 414 306 402Z" fill="#ffd21f"/><path clip-path="url(#jk)" d="M376 240H430V420H384Q396 330 376 240Z" fill="#e8b400"/>
+<path d="M340 252L360 318L380 252Z" fill="#fff"/><path d="M340 252L360 318L346 306L328 262ZM380 252L360 318L374 306L392 262Z" fill="#fff0a8"/>
+<path d="M348 224H372V256Q360 268 348 256Z" fill="#74392a"/>
+<circle cx="360" cy="164" r="52" fill="#2b0711"/><circle cx="318" cy="186" r="27" fill="#2b0711"/><circle cx="402" cy="186" r="27" fill="#2b0711"/>
+<path d="M326 180Q326 146 360 146Q394 146 394 180Q394 236 360 236Q326 236 326 180Z" fill="#8a4a32"/>
+<path d="M326 178Q338 148 372 158Q386 162 394 178Q396 142 360 138Q324 142 326 178Z" fill="#2b0711"/>
+<circle cx="346" cy="188" r="4" fill="#2b0711"/><circle cx="375" cy="188" r="4" fill="#2b0711"/><path d="M345 206Q360 210 376 206Q372 224 360 224Q349 224 345 206Z" fill="#fff"/>
+<path d="M424 506V286L396 240" fill="none" stroke="#2b0711" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><rect x="380" y="222" width="18" height="32" rx="9" transform="rotate(-34 389 238)" fill="#2b0711"/><ellipse cx="424" cy="508" rx="28" ry="7" fill="#2b0711"/>
+<g fill="#7d0a1d"><path d="M30 600Q34 548 74 546Q50 502 86 490Q124 502 100 546Q140 548 144 600ZM166 600Q170 552 208 548Q186 508 220 498Q256 508 234 548Q272 552 276 600ZM300 600Q304 556 340 552Q318 512 352 502Q388 512 366 552Q402 556 406 600ZM432 600Q436 552 474 548Q452 508 486 498Q522 508 500 548Q538 552 542 600ZM566 600Q570 548 610 546Q586 502 622 490Q660 502 636 546Q676 548 680 600Z"/></g>
+<g fill="#3d0711"><path d="M-46 600Q-40 572 4 566Q-16 528 18 520Q54 528 34 566Q78 572 82 600ZM92 600Q98 576 138 570Q116 530 154 522Q190 530 170 570Q210 576 216 600ZM232 600Q238 578 274 573Q254 536 288 527Q322 536 302 573Q340 578 344 600ZM364 600Q370 578 408 573Q386 536 420 527Q456 536 434 573Q472 578 476 600ZM498 600Q504 576 544 570Q522 530 558 522Q594 530 574 570Q614 576 620 600ZM638 600Q642 572 684 566Q662 528 698 520Q734 528 714 566Q750 572 756 600Z"/></g>
+</svg></div></div>
+
+<main>
+<section class="band plain" id="parcours"><div class="in"><h2>Les huit leçons</h2>
+<p id="prog" aria-live="polite"></p><div class="bar"><div id="fill"></div></div>
+<div class="course"><div id="tabs"></div><article id="lesson"></article></div></div></section>
+
+<section class="band pink" id="atelier"><div class="in"><h2>Construisez votre discours</h2>
+<p class="lead">Remplissez dans l’ordre. Le plan et son minutage se mettent à jour à chaque mot.</p>
+<div class="two"><form id="form">
+<label>Sujet<input id="p-sujet"></label>
+<label>À qui parlez-vous ?<input id="p-public"></label>
+<label>Durée : <output id="p-min"></output><input type="range" id="p-duree" min="2" max="30"></label>
+<label>La phrase à retenir<textarea id="p-message" rows="2"></textarea></label>
+<label>Accroche (question, histoire, chiffre ou image)<textarea id="p-accroche" rows="2"></textarea></label>
+<label>Premier point<textarea id="p-a" rows="2"></textarea></label>
+<label>Deuxième point<textarea id="p-b" rows="2"></textarea></label>
+<label>Troisième point (facultatif)<textarea id="p-c" rows="2"></textarea></label>
+<label>Dernière phrase, ou appel à agir<textarea id="p-fin" rows="2"></textarea></label>
+</form><div><div id="plan"></div>
+<div class="row" style="margin-top:18px"><button class="main" id="copy" type="button">Copier le plan</button><button id="clear" type="button">Repartir de zéro</button></div>
+<p class="small" id="note" aria-live="polite" style="margin-top:12px">Le discours affiché au départ est un exemple.</p></div></div></div></section>
+
+<section class="band red" id="scene"><div class="in"><h2>Improvisez, maintenant</h2>
+<p class="lead">Trente secondes pour trouver une idée et un exemple, puis parlez debout, à voix haute, sans vous arrêter.</p>
+<div class="two"><div><div id="topic"></div><div class="row" style="align-items:end"><button id="other" type="button">Autre sujet</button><label style="margin:0">Temps de parole<select id="len"><option value="60">1 minute</option><option value="120">2 minutes</option><option value="180">3 minutes</option></select></label></div>
+<label class="tick" style="margin-top:16px"><input type="checkbox" id="rec">Enregistrer ma voix pour me réécouter</label><p id="mic" role="status" style="font-size:15px">L’enregistrement reste sur cet appareil.</p>
+<ul id="log"></ul></div>
+<div><div id="clock" role="timer">0:30</div><div class="lamps"><div id="l0">Préparez</div><div id="l1">Parlez</div><div id="l2">Concluez</div></div>
+<div class="row"><button class="main" id="go" type="button">Démarrer</button><button id="stop" type="button">Terminer</button></div>
+<div id="review" hidden><div id="take" hidden><h3>Réécoutez-vous</h3><audio id="play-take" controls></audio></div><h3>Qu’avez-vous réussi ?</h3><div id="crit"></div><div class="row" style="margin-top:12px"><button class="main" id="keep" type="button">Garder cet essai</button><button id="drop" type="button">Ne pas garder</button></div></div>
+</div></div></div></section>
+
+<section class="band plain" id="debit"><div class="in"><h2>Réglez votre débit</h2>
+<p class="lead">Avec le trac, on accélère sans s’en rendre compte. Lisez à voix haute en suivant le mot surligné pour sentir le bon rythme.</p>
+<div class="two"><div><label>Votre texte<textarea id="txt" rows="7"></textarea></label>
+<label><output id="wl"></output><input type="range" id="wpm" min="90" max="200" step="5"></label>
+<p class="small">Les pauses comptent aussi : prévoyez environ 10 % de temps en plus.</p></div>
+<div><div class="figs" id="figs"></div><div id="read" tabindex="0" aria-label="Texte à lire"></div><div class="row" style="margin-top:16px"><button class="main" id="play" type="button">Lancer la lecture</button></div></div></div></div></section>
+
+<section class="band pink" id="trac"><div class="in"><h2>Le trac se travaille</h2>
+<p class="lead">Il ne disparaît presque jamais tout à fait. On apprend à parler avec.</p>
+<div class="two"><div><div class="air"><div id="lung">Prêt</div></div><p style="margin-top:16px">Inspirez 4 secondes, expirez 6 secondes. L’expiration longue aide à ralentir le cœur. Si la tête vous tourne, reprenez votre souffle normal.</p><button class="main" id="breath" type="button">Respirer une minute</button></div>
+<dl><dt>On le voit moins que vous ne le croyez</dt><dd>Nous surestimons ce que les autres perçoivent de notre nervosité : c’est « l’illusion de transparence » (Savitsky et Gilovich, 2003). Inutile de vous excuser d’être stressé.</dd>
+<dt>Dites « je suis enthousiaste »</dt><dd>Dans les expériences d’Alison Wood Brooks (2014), les personnes qui requalifiaient leur stress en enthousiasme parlaient mieux que celles qui cherchaient à se calmer.</dd>
+<dt>Trou de mémoire ? Taisez-vous</dt><dd>Respirez, regardez vos notes, puis redites votre dernière idée avec d’autres mots. Trois secondes de silence passent pour une pause voulue.</dd>
+<dt>Mains ou voix qui tremblent</dt><dd>Posez les deux pieds, relâchez les épaules, tenez une fiche cartonnée plutôt qu’une feuille. Commencez par une phrase courte, apprise par cœur.</dd>
+<dt>Exposez-vous petit à petit</dt><dd>Seul, puis devant une personne, puis trois, puis dix. Si la peur vous fait renoncer à des moments importants, un psychologue peut vraiment aider.</dd></dl></div></div></section>
+
+<section class="band plain" id="jour-j"><div class="in"><h2>La liste du jour J</h2><p id="cn" aria-live="polite"></p><div class="cols" id="checks"></div>
+<button id="reset" type="button" style="margin-top:24px">Tout décocher</button></div></section>
+
+<section class="band pink" id="installer"><div class="in"><h2>Gardez l’application sous la main</h2>
+<p class="lead">Une fois installée, elle s’ouvre depuis votre écran d’accueil, même sans connexion.</p>
+<button class="main" id="install" type="button" hidden style="margin-bottom:28px">Installer l’application</button>
+<div class="cols"><div><h3>iPhone et iPad</h3><p>Dans Safari, touchez Partager, puis « Sur l’écran d’accueil ».</p></div><div><h3>Android</h3><p>Dans Chrome, ouvrez le menu, puis « Installer l’application » ou « Ajouter à l’écran d’accueil ».</p></div><div><h3>Ordinateur</h3><p>Dans Chrome ou Edge, cliquez sur l’icône d’installation de la barre d’adresse.</p></div></div></div></section>
+</main>
+<footer class="band"><div class="in"><p><b>Parler en public</b></p><p>Votre progression, vos textes et vos enregistrements restent dans ce navigateur, sur cet appareil.</p><a href="#parcours" style="color:#fff">Revenir aux leçons</a></div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const L=[
+{t:'Un seul message',i:'Votre public oubliera presque tout. Décidez vous-même de ce qui restera.',
+k:['Écrivez votre message en une phrase complète, avec un verbe. « La sécurité » est un thème ; « Attachez-vous même pour cinq minutes » est un message.','Partez du public : que sait-il déjà, que craint-il, que doit-il faire en sortant ?','Coupez tout ce qui ne sert pas cette phrase, même ce qui vous plaît.'],
+a:'Je vais vous parler du télétravail.',b:'Deux jours de télétravail fixes par semaine nous feront gagner du temps sans nous éloigner.',
+e:'Prenez votre prochaine réunion. Dites votre message en moins de 15 mots à quelqu’un qui ne connaît pas le sujet, puis demandez-lui de le répéter.',
+q:'Laquelle de ces phrases est un vrai message ?',o:['Les enjeux du recyclage','Quelques réflexions sur nos déchets','Trier au bureau demande dix secondes, commençons lundi'],r:2,w:'Elle affirme quelque chose et dit quoi faire. Les deux autres ne sont que des thèmes.'},
+{t:'Une accroche forte',i:'Les premières secondes décident si l’on vous écoute ou si l’on regarde son téléphone.',
+k:['Commencez par une question, une courte histoire, un chiffre surprenant ou une image concrète.','Gardez votre nom et vos remerciements pour après l’accroche.','Apprenez vos deux premières phrases par cœur : c’est là que le trac est le plus fort.'],
+a:'Bonjour, alors, euh, merci d’être venus, je vais essayer d’être bref.',b:'Mardi dernier, une cliente a attendu 40 minutes au téléphone. C’était ma mère.',
+e:'Pour un même sujet, écrivez quatre accroches : une question, une histoire, un chiffre, une image. Dites-les à voix haute et gardez la plus naturelle.',
+q:'Que faire juste avant votre première phrase ?',o:['Regarder le public et laisser un court silence','Vérifier que tout le monde entend en tapotant le micro','S’excuser de prendre du temps'],r:0,w:'Le silence attire l’attention et vous laisse respirer. Le micro se teste avant l’arrivée du public.'},
+{t:'Une structure simple',i:'À l’oral, personne ne peut revenir en arrière. Votre plan doit s’entendre.',
+k:['Trois points au maximum. Au-delà, on en perd en route.','Un plan qui marche souvent : problème, solution, bénéfice. Ou : hier, aujourd’hui, demain.','Annoncez les passages : « Voilà pour le problème. Que peut-on faire ? »','Pour chaque point : une idée, une preuve ou un exemple, puis le lien avec votre message.'],
+a:'Et sinon, autre chose aussi, j’allais oublier…',b:'Nous avons vu pourquoi cela bloque. Passons à ce qui peut changer dès demain.',
+e:'Résumez votre discours en trois post-it. Si vous ne pouvez pas les mélanger sans tout casser, votre ordre est logique.',
+q:'Vous avez sept idées et dix minutes. Que faites-vous ?',o:['Je parle plus vite','Je garde les trois plus utiles au message','Je les mets toutes sur une diapositive'],r:1,w:'Trois idées développées marquent plus que sept survolées. Les autres serviront pour les questions.'},
+{t:'Raconter une histoire',i:'Une idée abstraite s’oublie. Une personne qui a un problème, on veut savoir la suite.',
+k:['Quatre temps : une personne, un obstacle, un tournant, ce que cela change.','Donnez un lieu, un moment, un détail concret. Un seul détail bien choisi suffit.','Entrez au cœur de l’action et tenez sous une minute.','Terminez en reliant l’histoire à votre message.'],
+a:'La formation améliore l’autonomie des collaborateurs.',b:'En mars, Karim n’osait pas ouvrir le tableur. En juin, c’est lui qui formait l’équipe.',
+e:'Racontez en 60 secondes un moment où vous avez changé d’avis. Enregistrez-vous, puis supprimez tout ce qui précède l’obstacle.',
+q:'Où commencer votre histoire ?',o:['Par tout le contexte, dans l’ordre','Par la morale','Au moment où le problème apparaît'],r:2,w:'La tension donne envie d’écouter. Le contexte utile peut se glisser ensuite.'},
+{t:'La voix et le silence',i:'Une voix qui varie garde l’attention. Un silence bien placé vaut un surligneur.',
+k:['Visez autour de 130 à 150 mots par minute, moins pour une idée difficile.','Faites une pause avant une idée importante, pour l’annoncer, et une après, pour la laisser entrer.','Remplacez chaque « euh » par un silence. Il paraît long à vous seul.','Portez la voix vers la personne la plus éloignée, et tenez la fin des phrases.'],
+a:'Donc-euh-on-a-perdu-un-client-sur-trois-et-du-coup…',b:'Nous avons perdu un client sur trois. (Pause.) Un sur trois.',
+e:'Lisez un paragraphe trois fois : en chuchotant, en exagérant comme un comédien, puis normalement. La troisième lecture sera plus vivante.',
+q:'Vous cherchez vos mots. Quel est le meilleur réflexe ?',o:['Dire « euh » pour garder la parole','Me taire une seconde, puis reprendre','Accélérer pour rattraper le retard'],r:1,w:'Le silence donne une impression de maîtrise, et le cerveau trouve mieux sans bruit de remplissage.'},
+{t:'Le corps et le regard',i:'Votre corps parle avant vous. Il doit dire la même chose que vos mots.',
+k:['Pieds à la largeur des hanches, poids réparti, mains libres devant vous.','Regardez une personne le temps d’une phrase, puis une autre, ailleurs dans la salle.','Déplacez-vous pour changer d’idée, puis arrêtez-vous pour la dire.','Méfiez-vous du « 93 % de la communication est non verbale » : les études de Mehrabian portaient sur l’expression de sentiments, pas sur les discours. Vos mots comptent.'],
+a:'Mains dans les poches, yeux sur l’écran.',b:'Je pose ma fiche, je choisis un visage, je dis ma phrase.',
+e:'Filmez-vous deux minutes, puis regardez sans le son. Repérez un seul geste parasite à corriger la prochaine fois.',
+q:'Où regarder devant 50 personnes ?',o:['Une personne à la fois, dans des zones différentes','Le mur du fond','L’écran derrière moi'],r:0,w:'Toute la zone autour de la personne se sent regardée. Le mur et l’écran coupent le lien.'},
+{t:'Des supports discrets',i:'La présentation, c’est vous. Les diapositives vous accompagnent.',
+k:['Une idée par diapositive, écrite comme une affirmation : « Les retards ont doublé », pas « Retards ».','Peu de mots, en grand. Si le public lit, il n’écoute plus.','Expliquez un graphique avant de le commenter : ce que montre chaque axe, puis ce qu’il faut voir.','Des mots-clés sur une fiche, jamais le texte complet.'],
+a:'Comme vous pouvez le lire sur cette diapositive…',b:'Un seul chiffre à retenir ici : 12 minutes d’attente.',
+e:'Donnez votre présentation sans aucune diapositive. Ne remettez que celles qui vous ont vraiment manqué.',
+q:'Le projecteur tombe en panne. Vous…',o:['annulez','lisez vos diapositives sur votre ordinateur','continuez avec vos trois points et une histoire'],r:2,w:'Si votre structure est claire, elle tient sans écran. C’est aussi un excellent test de préparation.'},
+{t:'Questions et conclusion',i:'On retient la fin. Ne la laissez pas au hasard ni à la dernière question.',
+k:['Prenez les questions avant votre conclusion, pour garder le dernier mot.','Écoutez jusqu’au bout, reformulez pour toute la salle, répondez en une minute.','Vous ne savez pas ? Dites-le, et dites quand vous répondrez.','Finissez par votre message, puis une action précise. Ensuite, taisez-vous et souriez.'],
+a:'Voilà… je crois que c’est tout.',b:'Lundi, faites un seul essai : dix minutes sans écran. Merci.',
+e:'Listez les cinq questions que vous redoutez. Répondez à chacune en trois phrases : réponse, raison, exemple.',
+q:'On vous pose une question agressive. Vous commencez par…',o:['répondre sur le même ton','reformuler calmement le fond de la question','ignorer la personne'],r:1,w:'Reformuler vous laisse réfléchir, retire l’agressivité et montre au public que vous avez écouté.'}];
+const T=['L’objet que vous sauveriez en premier','Une règle absurde qu’il faudrait supprimer','Le meilleur conseil que vous ayez reçu','Pourquoi il faut savoir s’ennuyer','Un échec qui vous a servi','Vendez-nous un parapluie en plein désert','Votre ville dans cinquante ans','Faut-il toujours dire la vérité ?','Un plat qui raconte votre enfance','Ce que l’école devrait enseigner','Une journée sans téléphone','Défendez le lundi matin','Une personne ordinaire que vous admirez','Convaincez-nous d’apprendre une langue','Le premier emploi : piège ou chance ?','Un lieu où vous vous sentez bien'];
+const C=['J’ai commencé par une vraie accroche','J’ai défendu une seule idée','J’ai donné un exemple concret','J’ai fait des pauses au lieu de « euh »','J’ai terminé par une phrase nette'];
+const J=[['La veille',['Répéter une fois en entier, debout, chronomètre en main','Relire l’accroche et la conclusion à voix haute','Préparer une fiche de mots-clés','Copier les diapositives sur une clé USB','Choisir une tenue déjà portée et confortable']],['Une heure avant',['Arriver en avance et marcher sur la scène','Tester micro, écran et télécommande','Poser un verre d’eau à portée de main','Regarder la salle depuis le dernier rang','Saluer quelques personnes du public']],['Cinq minutes avant',['Couper les notifications','Respirer lentement, expiration longue','Relâcher la mâchoire et les épaules','Se redire la phrase à retenir','Se redire les deux premières phrases']]];
+const F=['sujet','public','duree','message','accroche','a','b','c','fin'];
+const EX={sujet:'Marcher pendant les réunions à deux',public:'Mon équipe, douze personnes souvent assises',duree:5,message:'Une réunion à deux sur deux peut se faire en marchant.',accroche:'Combien d’heures êtes-vous restés assis hier ? Comptez vraiment.',a:'Le problème : nous enchaînons les réunions assis, et l’attention baisse.',b:'La solution : tout échange à deux sans écran se fait dehors.',c:'Le bénéfice : on bouge, et on se parle plus franchement côte à côte.',fin:'Cette semaine, choisissez une réunion et proposez de la faire en marchant.'};
+const D={cur:0,done:[],ans:{},plan:EX,ck:[],log:[],topic:0,len:'60',rec:false,wpm:140,txt:'Mesdames, messieurs, bonsoir. Il y a un an, je n’aurais jamais osé me tenir devant vous. Ma voix tremblait, mes mains aussi. Puis quelqu’un m’a dit une phrase toute simple : parle à une seule personne. Alors ce soir, je ne parle pas à une salle. Je vous parle, à vous. Et si vous avez peur, vous aussi, commencez petit. Une phrase. Un regard. Une respiration. Le reste viendra.'};
+let st;const KEY='parler-en-public';
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const mmss=s=>Math.floor(s/60)+':'+String(Math.round(s%60)).padStart(2,'0');
+const words=s=>s.trim().split(/\s+/).filter(w=>/[\p{L}\p{N}]/u.test(w)).length;
+
+function lesson(){
+ const l=L[st.cur],n=st.done.length,an=st.ans[st.cur];
+ $('prog').textContent=n===8?'Les huit leçons sont faites. Place à la scène !':n?`${n} leçon${n>1?'s':''} sur 8 terminée${n>1?'s':''}`:'Environ cinq minutes par leçon, exercice compris. Suivez l’ordre ou piochez.';
+ $('fill').style.width=n/8*100+'%';
+ $('tabs').innerHTML=L.map((x,i)=>`<button type="button" data-i="${i}" aria-current="${i===st.cur}">${x.t}${st.done.includes(i)?'<i>Fait</i>':''}</button>`).join('');
+ $('lesson').innerHTML=`<h3 style="font-size:28px">${l.t}</h3><p class="lead">${l.i}</p><ul>${l.k.map(x=>`<li>${x}</li>`).join('')}</ul>
+ <div class="swap"><div><b>Évitez</b><q>${l.a}</q></div><div><b>Essayez</b><q>${l.b}</q></div></div>
+ <div class="do"><h3>À vous</h3><p>${l.e}</p></div><h3>${l.q}</h3>
+ <div class="opts">${l.o.map((x,i)=>`<button type="button" data-o="${i}" class="${an==null?'':i===l.r?'ok':i===an?'no':''}">${x}</button>`).join('')}</div>
+ <p aria-live="polite">${an==null?'':(an===l.r?'Exact. ':'Pas tout à fait. ')+l.w}</p>
+ <div class="row"><button type="button" class="main" id="fin">${st.done.includes(st.cur)?'Marquer à refaire':st.cur<7?'Terminer et passer à la suite':'Terminer le parcours'}</button></div>`;
+}
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b){st.cur=+b.dataset.i;save();lesson();$('tabs').children[st.cur].focus({preventScroll:true});if(innerWidth<900)$('tabs').scrollLeft=$('tabs').children[st.cur].offsetLeft-$('tabs').offsetLeft-8}};
+$('lesson').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.o){st.ans[st.cur]=+b.dataset.o;lesson();$('lesson').querySelector(`[data-o="${b.dataset.o}"]`).focus()}
+ else if(st.done.includes(st.cur)){st.done=st.done.filter(x=>x!==st.cur);delete st.ans[st.cur];lesson()}
+ else{st.done.push(st.cur);if(st.cur<7)st.cur++;lesson();$('parcours').scrollIntoView();$('tabs').children[st.cur].focus({preventScroll:true})}
+ save()};
+
+function parts(){const p=st.plan,pts=['a','b','c'].filter(k=>p[k].trim()),tot=p.duree*60,m=pts.length||1;
+ return [['Accroche',p.accroche,.1],['Message',p.message,.1],...(pts.length?pts:['a']).map((k,i)=>['Point '+(i+1),p[k],.65/m]),['Conclusion',p.fin,.15]].map(x=>({n:x[0],x:x[1].trim(),s:x[2]*tot}))}
+function plan(){const p=st.plan;let t=0;$('p-min').textContent=p.duree+' minutes';
+ $('plan').innerHTML=`<h3 style="font-size:25px;overflow-wrap:anywhere">${esc(p.sujet)||'Votre sujet'}</h3><p>${p.public?'Pour : '+esc(p.public)+'<br>':''}Environ ${p.duree*130} mots à dire</p><div class="mix" aria-hidden="true">${parts().map(x=>`<div style="flex:${x.s}"></div>`).join('')}</div>`+parts().map(x=>{const h=`<div class="step"><strong>${mmss(t)}</strong><div><b>${x.n}</b><p>${esc(x.x)||'<span class="small">À écrire</span>'}</p></div></div>`;t+=x.s;return h}).join('')}
+$('form').onsubmit=e=>e.preventDefault();
+$('form').oninput=e=>{const k=e.target.id.slice(2);st.plan[k]=k==='duree'?+e.target.value:e.target.value;plan();save()};
+const fillForm=()=>F.forEach(k=>$('p-'+k).value=st.plan[k]);
+let old=null;
+$('clear').onclick=()=>{if(old){st.plan=old;old=null;$('clear').textContent='Repartir de zéro';$('note').textContent='Votre plan est de retour.'}
+ else{old=st.plan;st.plan=Object.fromEntries(F.map(k=>[k,k==='duree'?5:'']));$('clear').textContent='Annuler l’effacement';$('note').textContent='Tout est vide. À vous d’écrire.'}
+ fillForm();plan();save()};
+$('copy').onclick=async()=>{let t=0;const s=[st.plan.sujet,st.plan.public&&'Pour : '+st.plan.public,'Durée : '+st.plan.duree+' minutes','',...parts().map(x=>{const r=mmss(t)+' '+x.n+' : '+(x.x||'…');t+=x.s;return r})].filter(x=>x!==false).join('\n');
+ try{await navigator.clipboard.writeText(s);$('note').textContent='Plan copié. Collez-le où vous voulez.'}catch(e){$('note').textContent='La copie est bloquée ici. Sélectionnez le plan à la main.'}};
+
+// Enregistrements : IndexedDB, une entrée par essai gardé (clé = date de l'essai)
+const db=fn=>new Promise((ok,no)=>{const o=indexedDB.open(KEY,1);o.onupgradeneeded=()=>o.result.createObjectStore('voix');o.onerror=()=>no(o.error);
+ o.onsuccess=()=>{const t=o.result.transaction('voix','readwrite'),q=fn(t.objectStore('voix'));t.oncomplete=()=>{o.result.close();ok(q.result)};t.onabort=t.onerror=()=>{o.result.close();no(t.error)}}});
+const forget=x=>x.a&&db(s=>s.delete(x.d)).catch(()=>{});
+let mic,recorder,take,takeUrl,lock;
+const say=m=>$('mic').textContent=m;
+const micOff=()=>{mic?.getTracks().forEach(t=>t.stop());mic=null};
+async function micOn(){if(!st.rec)return;
+ if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder)return say('Ce navigateur ne permet pas d’enregistrer. L’exercice continue sans.');
+ try{mic=await navigator.mediaDevices.getUserMedia({audio:true});say('Micro prêt. L’enregistrement commence quand vous parlez.')}
+ catch(e){say(e.name==='NotAllowedError'?'Micro refusé. Autorisez-le dans les réglages du navigateur pour vous enregistrer.':'Aucun micro disponible. L’exercice continue sans.')}}
+function recStart(){if(!mic)return;try{const parts=[],m=recorder=new MediaRecorder(mic);
+ take=new Promise(ok=>{m.onstop=()=>{micOff();ok(parts.length?new Blob(parts,{type:m.mimeType}):null)}});
+ m.ondataavailable=e=>e.data.size&&parts.push(e.data);m.start(1000);say('Enregistrement en cours.')}
+ catch(e){take=recorder=null;micOff();say('L’enregistrement n’a pas pu démarrer.')}}
+async function recStop(){if(!recorder)return micOff();if(recorder.state!=='inactive')recorder.stop();recorder=null;
+ const b=await take;if(!b)return say('Rien n’a été enregistré.');takeUrl=URL.createObjectURL(b);$('play-take').src=takeUrl;$('take').hidden=false;say('L’enregistrement reste sur cet appareil.')}
+function recClear(){$('play-take').pause();$('play-take').removeAttribute('src');if(takeUrl)URL.revokeObjectURL(takeUrl);takeUrl=take=null;$('take').hidden=true}
+const awake=async()=>{try{lock=await navigator.wakeLock?.request('screen');if(ph==='idle')asleep()}catch(e){}},asleep=()=>{lock?.release().catch(()=>{});lock=null};
+$('rec').onchange=e=>{st.rec=e.target.checked;save()};
+
+let ph='idle',end=0,tick;
+function lamps(n){[0,1,2].forEach(i=>$('l'+i).className=i===n?'on':'')}
+function idle(){clearInterval(tick);ph='idle';lamps(-1);$('clock').textContent='0:30';$('go').hidden=false;$('stop').hidden=true;$('other').disabled=$('len').disabled=$('rec').disabled=$('go').disabled=false;asleep()}
+function finish(){idle();recStop();$('clock').textContent='0:00';$('review').hidden=false;$('go').hidden=true;$('crit').innerHTML=C.map((c,i)=>`<label class="tick"><input type="checkbox" id="cr${i}">${c}</label>`).join('')}
+function step(){let r=Math.ceil((end-Date.now())/1000);
+ if(r<=0&&ph==='prep'){ph='talk';end=Date.now()+st.len*1000;r=+st.len;recStart()}
+ if(r<=0)return finish();
+ $('clock').textContent=mmss(r);lamps(ph==='prep'?0:r<=15?2:1);$('stop').textContent=ph==='prep'?'Annuler':'Terminer'}
+$('go').onclick=async()=>{$('go').disabled=$('other').disabled=$('len').disabled=$('rec').disabled=true;await micOn();awake();ph='prep';end=Date.now()+30000;$('go').hidden=true;$('stop').hidden=false;$('other').disabled=$('len').disabled=true;clearInterval(tick);tick=setInterval(step,200);step()};
+$('stop').onclick=()=>{if(ph==='talk')finish();else{micOff();idle()}};
+const topic=()=>$('topic').textContent=T[st.topic];
+$('other').onclick=()=>{let n;do n=Math.floor(Math.random()*T.length);while(n===st.topic);st.topic=n;topic();save()};
+$('len').onchange=e=>{st.len=e.target.value;save()};
+const closeR=()=>{recClear();$('review').hidden=true;idle()};
+$('drop').onclick=closeR;
+$('keep').onclick=async()=>{$('keep').disabled=true;const x={t:T[st.topic],n:C.filter((_,i)=>$('cr'+i).checked).length,d:Date.now()};
+ const b=await take;if(b)try{await db(s=>s.put(b,x.d));x.a=1;navigator.storage?.persist?.()}catch(e){say('L’essai est gardé, mais pas le son : l’espace de stockage est plein ou bloqué.')}
+ st.log.unshift(x);st.log.splice(8).forEach(forget);save();logs();closeR();$('keep').disabled=false};
+function logs(){$('log').innerHTML=st.log.map((x,i)=>`<li><span>${esc(x.t)}<br><small>${new Date(x.d).toLocaleDateString('fr-FR',{day:'numeric',month:'long'})}</small></span><b>${+x.n} sur 5</b>${x.a?`<button type="button" data-p="${i}">Réécouter</button>`:''}<button type="button" data-i="${i}" aria-label="Supprimer cet essai">Supprimer</button></li>`).join('')||'<li><span>Vos essais gardés s’afficheront ici, pour suivre vos progrès.</span></li>'}
+$('log').onclick=async e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.i){st.log.splice(+b.dataset.i,1).forEach(forget);save();return logs()}
+ const x=st.log[+b.dataset.p],li=b.closest('li');b.disabled=true;let f;try{f=await db(s=>s.get(x.d))}catch(err){}
+ if(!f){b.textContent='Son introuvable';return}
+ const a=document.createElement('audio');a.controls=true;a.src=URL.createObjectURL(f);li.append(a);a.play().catch(()=>{})};
+
+let rt,ri=0;
+function halt(){clearTimeout(rt);rt=0;$('play').textContent='Lancer la lecture'}
+function pace(){halt();ri=0;const n=words(st.txt),v=st.wpm;
+ $('wl').textContent=`${v} mots par minute : ${v<120?'posé, pour une idée difficile':v<=150?'confortable':v<=170?'rapide':'trop rapide pour être bien suivi'}`;
+ $('figs').innerHTML=`<div><b class="fig">${n}</b>mots</div><div><b class="fig">${mmss(Math.round(n/v*60))}</b>de lecture</div><div><b class="fig">${mmss(Math.round(n/v*66))}</b>avec pauses</div>`;
+ $('read').innerHTML=st.txt.trim().split(/\s+/).map(w=>`<span>${esc(w)}</span>`).join(' ');$('read').scrollTop=0}
+function next(){const s=$('read').children;if(ri)s[ri-1].className='past';if(ri>=s.length){halt();ri=0;return}
+ const w=s[ri];w.className='now';$('read').scrollTop=w.offsetTop-80;ri++;rt=setTimeout(next,/[\p{L}\p{N}]/u.test(w.textContent)?60000/st.wpm:0)}
+$('play').onclick=()=>{if(rt)return halt();if(!ri)[...$('read').children].forEach(x=>x.className='');$('play').textContent='Mettre en pause';next()};
+$('txt').oninput=e=>{st.txt=e.target.value;pace();save()};$('wpm').oninput=e=>{st.wpm=+e.target.value;pace();save()};
+
+let bt;
+$('breath').onclick=()=>{const u=$('lung');const off=m=>{clearInterval(bt);bt=0;u.textContent=m;u.style.transform='';$('breath').textContent='Respirer une minute'};
+ if(bt)return off('Prêt');const t0=Date.now();$('breath').textContent='Arrêter';
+ const f=()=>{const s=Math.floor((Date.now()-t0)/1000);if(s>=60)return off('Bien joué');const c=s%10,a=c<4;u.innerHTML=(a?'Inspirez':'Expirez')+'<br>'+(a?4-c:10-c);u.style.transform=`scale(${a?.62+.38*(c+1)/4:1-.38*(c-3)/6})`};
+ bt=setInterval(f,1000);f()};
+
+function checks(){const all=J.flatMap(x=>x[1]).length;$('cn').textContent=st.ck.length===all?'Tout est prêt. Bon discours !':`${st.ck.length} sur ${all} prêts`;
+ $('checks').innerHTML=J.map((g,i)=>`<div><h3>${g[0]}</h3>${g[1].map((x,j)=>`<label class="tick"><input type="checkbox" id="ck-${i}-${j}" ${st.ck.includes(i+'-'+j)?'checked':''}>${x}</label>`).join('')}</div>`).join('')}
+$('checks').onchange=e=>{const k=e.target.id.slice(3);st.ck=st.ck.filter(x=>x!==k);if(e.target.checked)st.ck.push(k);save();checks();$('ck-'+k).focus()};
+$('reset').onclick=()=>{st.ck=[];save();checks()};
+
+const start=d=>{let s={};try{s=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+ st={...structuredClone(D),...s,...(d||{})};lesson();fillForm();plan();topic();$('len').value=st.len;$('rec').checked=st.rec;logs();$('txt').value=st.txt;$('wpm').value=st.wpm;pace();checks();idle()};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>st||{});
+hot?.ready?hot.ready(start):start(hot?.data);
+
+// Installation et hors connexion
+let ask;const installed=()=>{$('installer').hidden=$('nav-in').hidden=true};
+if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)installed();
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;$('install').hidden=false});
+addEventListener('appinstalled',installed);
+$('install').onclick=async()=>{if(!ask)return;ask.prompt();await ask.userChoice;ask=null;$('install').hidden=true};
+if('serviceWorker'in navigator&&/^http/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(e=>console.warn('Hors connexion indisponible',e));
+}
+</script></body></html>
