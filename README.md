@@ -7,8 +7,7 @@ Application statique installable, sans étape de compilation ni dépendance.
 - `js/micro.js` : enregistrement et mesure des pauses
 - `js/scene-live.js` : moteur des exercices (préparation, parole, bilan)
 - `js/salle.js` : le public qui réagit à la voix pendant l'exercice
-- `js/scene.js`, `js/images.js`, `js/personnage.js` : décors, dessins et personnage
-- `js/affiche.js` : affiche à partager, `js/sons.js` : applaudissements
+- `js/affiche.js` : annonce à partager, `js/sons.js` : applaudissements
 - `js/vues/` : un fichier par écran
 
 ## Essayer en local
