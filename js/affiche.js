@@ -1,7 +1,7 @@
 // Annonce à partager : une composition typographique, avec la photo de la personne si elle en choisit une.
 import {$,esc,joli,fichier,jour,toast} from './outils.js';
 import {st} from './donnees.js';
-const T=[['Nuit','#0d1440','#ffffff','#ffb27d'],['Bleu','#1f45e5','#ffffff','#ffb27d'],['Abricot','#ffb27d','#0d1440','#0d1440'],['Blanc','#ffffff','#0d1440','#1f45e5']];
+const T=[['Nuit','#0b2a30','#ffffff','#ffa662'],['Canard','#006470','#ffffff','#ffa662'],['Abricot','#ffa662','#0b2a30','#0b2a30'],['Blanc','#ffffff','#0b2a30','#006470']];
 const F='"Schibsted Grotesk", sans-serif';
 async function peindre(d,i,ph){
  await Promise.all([document.fonts.load('700 80px "Schibsted Grotesk"'),document.fonts.load('500 40px Figtree')]).catch(()=>{});
