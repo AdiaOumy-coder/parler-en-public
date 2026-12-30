@@ -1,6 +1,6 @@
 // Changez VERSION à chaque mise en ligne : l'application propose alors la mise à jour.
 const PREFIX = 'parler-en-public-';
-const VERSION = PREFIX + '10';
+const VERSION = PREFIX + '11';
 const FILES = [
   './', 'app.css', 'manifest.webmanifest',
   'js/app.js', 'js/outils.js', 'js/data.js', 'js/donnees.js', 'js/micro.js', 'js/scene-live.js',

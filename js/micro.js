@@ -62,11 +62,23 @@ export function conseil(an,s){
  if(r>16)return'Beaucoup de pauses. Terminez chaque phrase avant de respirer.';
  return'Des pauses régulières : le public a le temps de vous suivre.';
 }
-// Lecteur : corrige la durée inconnue des fichiers WebM.
-export function lecteur(blob){
+const temps=s=>{s=Math.max(0,Math.round(s||0));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+// Lecteur : corrige la durée inconnue des fichiers WebM. L'audio s'écoute sur sa propre onde ; an et s sont facultatifs.
+export function lecteur(blob,an,s=0){
  const v=document.createElement(blob.type.startsWith('video')?'video':'audio');v.controls=true;v.playsInline=true;v.preload='metadata';
  v.addEventListener('loadedmetadata',()=>{if(v.duration===Infinity){v.addEventListener('timeupdate',()=>v.currentTime=0,{once:true});v.currentTime=1e7}},{once:true});
- v.src=URL.createObjectURL(blob);return v;
+ v.src=URL.createObjectURL(blob);if(v.tagName==='VIDEO')return v;
+ v.controls=false;const d=document.createElement('div'),w=an?.w||Array(48).fill(.12);d.className='lecteur';
+ d.innerHTML=`<button type="button" class="jouer" aria-label="Écouter"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="l" d="M8 5v14l11-7z"/><path class="p" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button><div class="piste"><div class="onde" aria-hidden="true">${w.map(x=>`<i style="height:${Math.max(6,x*100)}%"></i>`).join('')}</div><input type="range" min="0" max="1000" value="0" aria-label="Position dans l’enregistrement"></div><span class="duree"></span>`;
+ d.append(v);const [b,r,t]=['.jouer','input','.duree'].map(q=>d.querySelector(q)),B=[...d.querySelectorAll('.onde i')];let suivi=0,ici=false;
+ const D=()=>isFinite(v.duration)&&v.duration>0?v.duration:s,maj=()=>{const p=D()&&ici?Math.min(1,v.currentTime/D()):0;B.forEach((x,i)=>x.classList.toggle('lu',i/B.length<p));r.value=p*1000;t.textContent=temps(ici?v.currentTime:D());r.setAttribute('aria-valuetext',temps(ici?v.currentTime:0)+' sur '+temps(D()))};
+ const boucle=()=>{maj();if(!v.paused)suivi=requestAnimationFrame(boucle)};
+ b.onclick=()=>{if(!v.paused)return v.pause();document.querySelectorAll('audio').forEach(a=>a!==v&&a.pause());ici=true;v.play().catch(()=>{t.textContent='Illisible'})};
+ v.onplay=()=>{d.classList.add('joue');b.setAttribute('aria-label','Pause');boucle()};v.onpause=()=>{cancelAnimationFrame(suivi);d.classList.remove('joue');b.setAttribute('aria-label','Écouter');maj()};
+ v.onended=()=>{ici=false;v.currentTime=0;maj()};v.ondurationchange=maj;
+ r.oninput=()=>{if(!D())return;const x=r.value/1000*D();ici=true;v.currentTime=x;maj()};maj();return d;
 }
+// Silhouette miniature d'un enregistrement, pour les listes.
+export const mini=an=>{const w=an?.w,n=14;return`<svg class="mini" viewBox="0 0 ${n*5-2} 36" aria-hidden="true">${[...Array(n)].map((_,i)=>{const h=w?Math.max(3,w[Math.floor((i+.5)*w.length/n)]*34):3;return`<rect x="${i*5}" y="${(18-h/2).toFixed(1)}" width="3" height="${h.toFixed(1)}" rx="1.5"/>`}).join('')}</svg>`};
 export const onde=an=>an?`<div class="onde" role="img" aria-label="Volume de votre voix au fil du temps">${an.w.map(v=>`<i style="height:${Math.max(4,v*100)}%"></i>`).join('')}</div>`:'';
 export const chiffres=(an,s)=>`<div class="figs"><div><b class="fig">${s>=60?Math.floor(s/60)+':'+String(Math.round(s%60)).padStart(2,'0'):Math.round(s)+' s'}</b>de parole</div>${an?`<div><b class="fig">${an.n}</b>pause${an.n>1?'s':''} nette${an.n>1?'s':''}</div><div><b class="fig">${String(an.max).replace('.',',')} s</b>la plus longue</div>`:''}</div>`;
