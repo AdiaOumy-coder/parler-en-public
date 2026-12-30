@@ -2,7 +2,7 @@ import {$,esc,jour,plus,pl,joli} from '../outils.js';
 import {st,save,seance,serie,actifs,secondes,paroles,prochain,coach} from '../donnees.js';
 import {BUTS} from '../data.js';
 const heure=()=>{const h=new Date().getHours();return h>=18||h<4?'Bonsoir':'Bonjour'};
-const photo=`<img class="photo" src="photos/oratrice.webp" width="750" height="900" alt="Une personne souriante, micro à la main">`;
+const photo=`<img class="photo" src="photos/oratrice.webp" width="1086" height="1448" alt="Une personne souriante, micro à la main">`;
 export const titre='Accueil';
 export function vue(el,aller){
  if(!st.intro)return bienvenue(el,aller);
