@@ -6,6 +6,7 @@ import * as train from './vues/entrainement.js';
 import * as disc from './vues/discours.js';
 import * as progres from './vues/progres.js';
 import * as reglages from './vues/reglages.js';
+import * as soiree from './vues/soiree.js';
 
 export const install={faite:matchMedia('(display-mode: standalone)').matches||!!navigator.standalone,invite:null,change:null,
  async lancer(){const i=this.invite;if(!i)return;this.invite=null;i.prompt();await i.userChoice;this.change?.()}};
@@ -13,7 +14,7 @@ addEventListener('beforeinstallprompt',e=>{e.preventDefault();install.invite=e;i
 addEventListener('appinstalled',()=>{install.faite=true;install.change?.()});
 
 // Adresse → [écran, onglet actif, titre]
-const R={accueil:[accueil.vue,'accueil',accueil],lecons:[lecons.vue,'lecons',lecons],lecon:[lecons.lecon,'lecons',lecons],entrainement:[train.vue,'entrainement',train],ex:[train.exo,'entrainement',train],discours:[disc.vue,'discours',disc],repeter:[disc.repeter,'discours',disc],prompteur:[disc.lire,'discours',disc],progres:[progres.vue,'progres',progres],reglages:[reglages.vue,'reglages',reglages],
+const R={accueil:[accueil.vue,'accueil',accueil],lecons:[lecons.vue,'lecons',lecons],lecon:[lecons.lecon,'lecons',lecons],entrainement:[train.vue,'entrainement',train],ex:[train.exo,'entrainement',train],discours:[disc.vue,'discours',disc],repeter:[disc.repeter,'discours',disc],prompteur:[disc.lire,'discours',disc],progres:[progres.vue,'progres',progres],reglages:[reglages.vue,'reglages',reglages],soiree:[soiree.vue,'entrainement',soiree],
  parcours:[lecons.vue,'lecons',lecons],atelier:[disc.vue,'discours',disc],scene:[train.vue,'entrainement',train]}; // anciennes adresses
 let quitter,premier=true;
 function aller(){

@@ -21,9 +21,10 @@ export function normaliser(s){
   done:[...new Set(arr(s.done).filter(ok))],doneAt:Object.fromEntries(Object.entries(doneAt).filter(([i,k])=>ok(+i)&&date(k))),ans:Object.fromEntries(Object.entries(obj(s.ans)).filter(([i,a])=>ok(+i)&&[0,1,2].includes(a))),
   disc:disc.map(x=>discours(obj(x))),
   log:log.filter(x=>Number.isFinite(+x.d)&&+x.d>0).map(x=>({id:str(x.id)||neuf(),d:+x.d,ex:str(x.ex,'impro'),t:str(x.t),s:num(x.s,0,7200,0),n:num(x.n,0,20,0),of:num(x.of,0,20,0),ok:arr(x.ok).map(String),crit:arr(x.crit).map(String),euh:num(x.euh,0,999,null),note:str(x.note),a:['audio','video'].includes(x.a)?x.a:'',cle:x.cle??x.id,
-   an:x.an&&typeof x.an==='object'?{sp:num(x.an.sp,0,100,0),n:num(x.an.n,0,999,0),max:num(x.an.max,0,999,0),w:arr(x.an.w).slice(0,60).map(v=>num(v,0,1,0))}:null,
+   an:x.an&&typeof x.an==='object'?{sp:num(x.an.sp,0,100,0),n:num(x.an.n,0,999,0),max:num(x.an.max,0,999,0),ton:num(x.an.ton,0,48,null),h:arr(x.an.h).slice(0,60).map(v=>num(v,-24,24,null)),w:arr(x.an.w).slice(0,60).map(v=>num(v,0,1,0))}:null,
    parts:arr(x.parts).map(obj).map(p=>({n:str(p.n),s:num(p.s,0,7200,0),v:num(p.v,0,7200,0)}))})),
-  wpm:num(s.wpm,90,200,140),txt:str(s.txt,TXT)||TXT,taille:num(s.taille,24,64,34),rec:['off','audio','video'].includes(s.rec)?s.rec:'audio',len:obj(s.len),cat:obj(s.cat),rappel:/^\d\d:\d\d$/.test(s.rappel)?s.rappel:'18:30',today:obj(s.today)};
+  wpm:num(s.wpm,90,200,140),txt:str(s.txt,TXT)||TXT,taille:num(s.taille,24,64,34),rec:['off','audio','video'].includes(s.rec)?s.rec:'audio',len:obj(s.len),cat:obj(s.cat),rappel:/^\d\d:\d\d$/.test(s.rappel)?s.rappel:'18:30',today:obj(s.today),son:s.son!==false,salle:['vide','douce','dure'].includes(s.salle)?s.salle:'douce',
+  perso:{p:num(obj(s.perso).p,0,4,3)|0,h:num(obj(s.perso).h,0,4,0)|0,c:num(obj(s.perso).c,0,4,0)|0},joueurs:arr(s.joueurs).filter(x=>typeof x==='string').slice(0,8)};
 }
 let brut={};try{brut=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
 export let st=normaliser(brut);
@@ -61,6 +62,13 @@ export function seance(){
   const x=EXOS.find(y=>y.id===e);return x&&{h:'ex-'+x.id,g:x.warm?'Échauffement':'Exercice',n:x.n,m:x.warm?1:3,ok:vus.some(y=>y.ex===e)}}).filter(Boolean);
 }
 export function prochain(){const k=jour();return st.disc.filter(x=>x.date>=k).map(x=>({...x,j:Math.round((new Date(x.date)-new Date(k))/864e5)})).sort((a,b)=>a.j-b.j)[0]}
+
+// Le conseil : ce qui manque le plus souvent dans les derniers bilans, et quoi faire.
+const REMEDE={acc:['Vos débuts manquent d’accroche','lecon-1'],idee:['Une seule idée à la fois','lecon-0'],exe:['Il vous manque un exemple concret','ex-histoire'],pause:['Remplacez les « euh » par du silence','ex-silence'],fin:['Soignez votre dernière phrase','lecon-7'],det:['Ajoutez un détail précis','lecon-3'],obs:['Entrez plus vite dans l’histoire','lecon-3'],lien:['Reliez l’histoire à un message','lecon-3'],ref:['Reformulez avant de répondre','ex-questions'],calme:['Gardez votre calme sous la pression','ex-questions'],court:['Répondez d’abord, expliquez ensuite','ex-questions'],dem:['Demandez clairement ce que vous voulez','ex-pitch'],temps:['Travaillez votre durée','discours'],notes:['Lâchez un peu vos notes','lecon-6']};
+export function bilans(){const C={};paroles().slice(0,20).forEach(x=>x.crit.forEach(c=>{if(!REMEDE[c])return;C[c]??=[0,0];C[c][1]++;if(x.ok.includes(c))C[c][0]++}));return Object.entries(C).filter(x=>x[1][1]>=2).sort((a,b)=>a[1][0]/a[1][1]-b[1][0]/b[1][1])}
+export function coach(){
+ const t=paroles().map(x=>x.an?.ton).filter(x=>x!=null).slice(0,3);if(t.length===3&&t.every(x=>x<4))return{t:'Votre voix reste sur la même note',p:'Vos trois dernières prises varient peu. Lisez un texte en exagérant, comme un comédien.',h:'ex-debit'};
+ const [k,[a,b]]=bilans()[0]||['',[1,1]];return k&&a/b<.7?{t:REMEDE[k][0],p:`Réussi ${a} fois sur ${b} dans vos derniers bilans.`,h:REMEDE[k][1]}:null}
 
 // Découpage du temps d'un discours
 export function parties(p){

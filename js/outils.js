@@ -17,6 +17,7 @@ export function toast(m,label,fn,ms=label?8000:3500){
  if(label)$('button',t).onclick=()=>{t.hidden=true;fn()};
  if(ms)tt=setTimeout(()=>t.hidden=true,ms);
 }
+export const taire=()=>{const t=$('#toast');if(t&&!$('button',t))t.hidden=true};
 export function demander(titre,texte,oui){
  return new Promise(ok=>{const d=document.createElement('dialog');
  d.innerHTML=`<h2>${esc(titre)}</h2><p>${esc(texte)}</p><form method="dialog" class="row"><button value="oui" class="main">${esc(oui)}</button><button value="">Annuler</button></form>`;
