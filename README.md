@@ -8,6 +8,7 @@ Application statique installable, sans étape de compilation ni dépendance.
 - `js/scene-live.js` : moteur des exercices (préparation, parole, bilan)
 - `js/salle.js` : le public qui réagit à la voix pendant l'exercice
 - `js/affiche.js` : annonce à partager, `js/sons.js` : applaudissements
+- `js/formes.js` : les ondes qui dessinent le rythme de chaque exercice
 - `js/vues/` : un fichier par écran
 
 ## Essayer en local

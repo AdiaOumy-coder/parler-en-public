@@ -1,10 +1,11 @@
 import {$,esc,mmss,mots,toast,eveil,pl} from '../outils.js';
 import {st,save,ajouter} from '../donnees.js';
 import {EXOS,VIRE} from '../data.js';
+import {forme} from '../formes.js';
 import {monter,choixRec,testMicro,retenir} from '../scene-live.js';
 export const titre='Exercices';
 const duree=x=>x.phases?mmss(x.phases.reduce((a,p)=>a+p[2],0)):x.len?x.len.map(s=>s/60).map(s=>String(s).replace('.',',')).join(', ').replace(/, ([^ ]*)$/,' ou $1')+' min':'';
-export const affiche=(id,n,d,m,h='ex-'+id)=>`<a class="affiche" href="#${h}"><b>${n}</b><span>${d}</span><small>${m}</small></a>`;
+export const affiche=(id,n,d,m,h='ex-'+id)=>`<a class="affiche" href="#${h}">${forme(id||h)}<b>${n}</b><span>${d}</span><small>${m}</small></a>`;
 export function vue(el){
  const li=f=>EXOS.filter(f).map(x=>{const k=st.log.filter(y=>y.ex===x.id).length;return affiche(x.id,x.n,x.d,k?pl(k,'essai'):duree(x)||'Quelques minutes')}).join('');
  el.innerHTML=`<header class="tete-page"><div class="in"><h1 tabindex="-1">Exercices</h1><p class="lead">Debout, à voix haute. Chaque essai peut être enregistré et réécouté.</p></div></header>
@@ -19,7 +20,7 @@ export function exo(el,id,aller){
  const tirer=()=>{const d=deck().filter(s=>s!==sujet);sujet=d[Math.floor(Math.random()*d.length)]};tirer();
  const L=x.len&&(x.len.includes(st.len[id])?st.len[id]:x.len[0]);
  el.innerHTML=`<section class="band exo"><div class="in"><a class="retour" href="#entrainement">Tous les exercices</a><h1 tabindex="-1">${x.n}</h1><p class="lead">${x.how}</p>
- <div class="two"><div><div class="carte"><p class="sujet" id="sujet" aria-live="polite">${sujet}</p></div><div class="row"><button type="button" id="autre">Autre sujet</button><button type="button" id="mien">Écrire le mien</button></div><label id="lm" hidden style="margin-top:16px">Votre sujet<input id="libre" maxlength="120"></label></div>
+ <div class="two"><div><div class="carte"><p class="sujet" id="sujet" aria-live="polite">${sujet}</p>${forme(id,48)}</div><div class="row"><button type="button" id="autre">Autre sujet</button><button type="button" id="mien">Écrire le mien</button></div><label id="lm" hidden style="margin-top:16px">Votre sujet<input id="libre" maxlength="120"></label></div>
  <div>${cats.length>1?`<label>Thème<select id="cat">${[A,...cats].map(c=>`<option ${c===(st.cat[id]||A)?'selected':''}>${c}</option>`).join('')}</select></label>`:''}
  ${x.len?`<fieldset class="seg"><legend>Temps de parole</legend>${x.len.map(s=>`<label><input type="radio" name="len" value="${s}" id="len-${s}" ${s===L?'checked':''}><span>${mmss(s)}</span></label>`).join('')}</fieldset>`:`<ol class="etapes">${x.phases.map(p=>`<li><b>${p[0]}</b> ${p[2]} s<small>${p[1]}</small></li>`).join('')}</ol>`}
  ${choixRec()}</div></div></div></section><div class="pied"><button class="main grand" type="button" id="go">Commencer</button><span>${x.prep} s pour vous préparer</span></div>`;
